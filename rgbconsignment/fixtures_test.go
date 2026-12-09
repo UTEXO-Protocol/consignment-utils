@@ -21,7 +21,7 @@ const (
 	legacyTerminalsTransfer = "../testdata/legacy-terminals-bfa-transfer.rgb"
 )
 
-// BFA ids from rgb-schemas 0.11.2-rc.2 (src/lib.rs).
+// BFA ids from rgb-schemas 0.11.2-rc.3 (src/lib.rs).
 const (
 	tsBurn         uint16 = 8010
 	tsMint         uint16 = 8013

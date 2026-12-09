@@ -11,13 +11,13 @@ amplify = { version = "=4.8.1", default-features = false }
 clap = { version = "4.5.4", features = ["derive"] }
 env_logger = "0.11.3"
 log = "0.4.21"
-# The crates.io versions the public RGB-Tools rgb-lib 567e5b8 (0.3.0-beta.8) takes. Exact pins,
+# The crates.io versions the public RGB-Tools rgb-lib 5006b03 (0.3.0-beta.8) takes. Exact pins,
 # and Cargo.lock for the RGB crates below them, keep a newer prerelease from changing the encoding.
-rgb-ops = { version = "=0.11.2-rc.2", default-features = false, features = [
+rgb-ops = { version = "=0.11.2-rc.3", default-features = false, features = [
     "serde",
 ] }
-rgb-schemas = { version = "=0.11.2-rc.2", default-features = false }
-rgb-strict-types = "=1.0.6"
+rgb-schemas = { version = "=0.11.2-rc.3", default-features = false }
+rgb-strict-types = "=1.0.7"
 serde = { version = "1.0.197", features = ["derive"] }
 serde_json = "1.0.115"
 thiserror = "2.0"
