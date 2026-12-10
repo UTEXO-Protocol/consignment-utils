@@ -54,7 +54,7 @@ pub const BEFORE_BLOCK: u64 = 42;
 pub const BFA_TICKER: &str = "₮EST";
 pub const BFA_DETAILS: &str = "Bridged test asset";
 
-/// 12 zero bytes + a 20-byte EVM recipient, the bridge's burn reason layout.
+/// A fixed 32-byte burn reason; consensus accepts any 32 bytes here.
 pub fn burn_reason() -> [u8; 32] {
     let mut reason = [0xab; 32];
     reason[..12].fill(0);
