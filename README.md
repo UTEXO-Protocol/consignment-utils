@@ -4,9 +4,9 @@ Parses binary RGB consignment files into a flat summary: genesis, mint /
 transfer / burn transitions with their fungible allocations, metadata and
 global state, and witness transactions.
 
-Built on RGB **0.11.2-rc.2** from crates.io (`rgb-ops`, `rgb-schemas`, and
-`rgb-strict-types` 1.0.6), the versions the public `RGB-Tools/rgb-lib` commit
-`567e5b8` (0.3.0-beta.8) takes; see the exact pins in `Cargo.toml`.
+Built on RGB **0.11.2-rc.3** from crates.io (`rgb-ops`, `rgb-schemas`, and
+`rgb-strict-types` 1.0.7), the versions the public `RGB-Tools/rgb-lib` commit
+`5006b03` (0.3.0-beta.8) takes; see the exact pins in `Cargo.toml`.
 It reads the V1 containers they write, in the same layout as rgb-lib
 `f3975623`:
 
@@ -76,7 +76,7 @@ A consignment no longer names its beneficiaries (rgb-ops `596d3cb` dropped the
 terminals): a receiver finds what it is paid by matching its own seals against
 the `FungibleEntry` seals.
 
-BFA ids in rgb-schemas `0.11.2-rc.2` (`src/lib.rs`):
+BFA ids in rgb-schemas `0.11.2-rc.3` (`src/lib.rs`):
 
 | Id | Name | Value layout |
 |---|---|---|
@@ -151,7 +151,7 @@ dev-dependency) and `rgb-ops`:
   (`examples/{bfa,ifa,cfa}.rs`, Apache-2.0; the BFA one also sets `details`),
   in `VCO` containers. The `test/*-example.rgb` files in `rgb-schemas 641a06f`
   were stale (the layout with terminals, and older BFA and IFA schema ids),
-  hence the rebuild; the IFA and CFA ones in `0.11.2-rc.2` equal these
+  hence the rebuild; the IFA and CFA ones in `0.11.2-rc.3` equal these
   fixtures byte for byte.
 - `testdata/bfa-transfer-synthetic.rgb` is a BFA burn transfer shaped as
   rgb-lib `1ae1c160` composes one: a `TS_PROPAGATE` of a genesis right, a
