@@ -23,8 +23,8 @@ use rgbstd::rgbcore::commit_verify::mpc::{
 };
 use rgbstd::rgbcore::commit_verify::{CommitId, EmbedCommitVerify, TryCommitVerify};
 use rgbstd::stl::{
-    AssetSpec, BlockNumber, BridgeLocation, BurnReason, ContractTerms, Details, EvmAddress,
-    EvmContract, Name, RejectListLocation, RejectListUrl, RicardianContract, UnicodeTicker,
+    BlockNumber, BridgeLocation, BurnReason, ContractTerms, Details, EvmAddress, EvmContract, Name,
+    RejectListLocation, RejectListUrl, RicardianContract, UnicodeTicker,
 };
 use rgbstd::validation::{
     Claim, DbcProof, ResolveWitness, Status, ValidationConfig, WitnessResolverError, WitnessStatus,
@@ -104,9 +104,10 @@ pub fn bfa_contract() -> ValidContract {
 
 /// rgb-schemas `examples/ifa.rs`.
 pub fn ifa_contract() -> ValidContract {
-    let spec = AssetSpec::new("TEST", "Test asset", Precision::CentiMicro);
     issuer::<InflatableFungibleAsset>()
-        .add_global_state("spec", spec)
+        .add_global_state("ticker", UnicodeTicker::from("TEST"))
+        .and_then(|b| b.add_global_state("name", Name::from("Test asset")))
+        .and_then(|b| b.add_global_state("precision", Precision::CentiMicro))
         .and_then(|b| b.add_global_state("terms", terms()))
         .and_then(|b| b.add_global_state("issuedSupply", Amount::from(ISSUED)))
         .and_then(|b| b.add_global_state("maxSupply", Amount::from(MAX_SUPPLY)))

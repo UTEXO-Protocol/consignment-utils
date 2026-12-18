@@ -21,7 +21,7 @@ const (
 	legacyTerminalsTransfer = "../testdata/legacy-terminals-bfa-transfer.rgb"
 )
 
-// BFA ids from rgb-schemas 0.11.2-rc.3 (src/lib.rs).
+// BFA ids from rgb-schemas 0.11.2-rc.4 (src/lib.rs).
 const (
 	tsBurn         uint16 = 8010
 	tsMint         uint16 = 8013
@@ -50,8 +50,8 @@ func TestParseFileBFAContract(t *testing.T) {
 		t.Fatalf("kind/version = %q/%d, want contract/1", info.Kind, info.Version)
 	}
 	g := info.Genesis
-	strEq(t, "contract_id", g.ContractID, "rgb:JSqccq0p-QiJUDqb-L8_YNPV-BBAlm59-VqUXpo6-V~S2Ypo")
-	strEq(t, "schema_id", g.SchemaID, "rgb:sch:3I0xZVEQnQxYVk7vDnh5uNtQyUfsmThw6dX9n_Gvb5o#mama-swing-album")
+	strEq(t, "contract_id", g.ContractID, "rgb:qs5QWpzx-HbG2BGE-BddWI73-3dILWWK-XD5ePof-s2okrcU")
+	strEq(t, "schema_id", g.SchemaID, "rgb:sch:8bXZ1WTxWbsiG6iaHXJppEOlTPV46BWbtyc4mHCOBIk#british-organic-hippie")
 	strEq(t, "top-level schema_id", info.SchemaID, g.SchemaID)
 	strEq(t, "chain_net", g.ChainNet, "tb4")
 	// BFA keeps its nominals as root-level globals; the ticker may be any Unicode.

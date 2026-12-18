@@ -114,7 +114,7 @@ fn bfa_contract_reports_root_level_nominals() {
     let g = &c.genesis;
     assert_eq!(
         g.contract_id,
-        "rgb:JSqccq0p-QiJUDqb-L8_YNPV-BBAlm59-VqUXpo6-V~S2Ypo"
+        "rgb:qs5QWpzx-HbG2BGE-BddWI73-3dILWWK-XD5ePof-s2okrcU"
     );
     assert_eq!(g.schema_id, BFA_SCHEMA_ID.to_string());
     assert_eq!(c.schema_id, g.schema_id);
